@@ -1,0 +1,63 @@
+# Core session settings
+session:
+  # The amount of time in seconds to update session information
+  # Warning: This can be no lower than 20 due to xbox rate limits
+  update-interval: 40
+
+  # Should we query the bedrock server to sync the session information
+  query-server: true
+
+  # This uses checker.geysermc.org for querying if the native ping fails
+  # This can be useful in the case of docker networks or routing problems causing the native ping to fail
+  web-query-fallback: false
+
+  # The data to broadcast over xbox live, this is the default if querying is enabled
+  session-info:
+    host-name: "made-by-free-server"
+    world-name: "\u00A7cMade \u00A7bBy \u00A7aFree\u00A7fサーバーへようこそ！\u00A7r\n\u00A77サバイバル生活、人狼、PvP"
+    version: 1.21.100
+    protocol: 766
+    players: 20
+    max-players: 50
+    ip: mc.made-by-free.com
+    port: 50005	
+
+# Friend/follower list sync settings
+friend-sync:
+  # The amount of time in seconds to check for follower changes
+  # This can be no lower than 20 due to xbox rate limits
+  update-interval: 40
+
+  # Should we automatically follow people that follow us
+  auto-follow: true
+
+  # Should we automatically unfollow people that no longer follow us
+  auto-unfollow: true
+
+  # Should we automatically send an invite when a friend is added
+  initial-invite: false
+
+# Slack webhook settings
+slack-webhook:
+  # Should we send a message to a slack webhook when the session is updated
+  enabled: false
+
+  # The webhook url to send the message to
+  webhook-url: ""
+
+  # The message to send when the session is expired and needs to be updated
+  session-expired-message: |
+    <!here> Xbox Session expired, sign in again to update it.
+    
+    Use the following link to sign in: %s
+    Enter the code: %s
+
+  # The message to send when a friend has restrictions in place that prevent them from be friend with our account
+  friend-restriction-message: |
+    %s (%s) has restrictions in place that prevent them from be friend with our account.
+
+# Enable debug logs
+debug-log: false
+
+# Suppresses "Updated session!" log into debug
+suppress-session-update-info: false
